@@ -1,0 +1,13 @@
+# SDK & downloaded archives (reproducible via build.py setup)
+tools/*.zip
+tools/renpy-8.5.2-sdk/
+
+# Generated build output (reproducible via build.py rebuild/optimize/web)
+work/
+
+# Logs & local temp
+*.log
+*.part
+__pycache__/
+*.pyc
+.DS_Store

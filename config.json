@@ -1,0 +1,16 @@
+{
+  "apk": "mamaholic.apk",
+  "sdk_version": "8.5.2",
+  "sdk_base_url": "https://www.renpy.org/dl/8.5.2",
+  "sdk_zip": "tools/renpy-8.5.2-sdk.zip",
+  "web_zip": "tools/renpy-8.5.2-web.zip",
+  "sdk_dir": "tools/renpy-8.5.2-sdk",
+  "project_dir": "work/project",
+  "dist_dir": "work/dist",
+  "game_root_in_apk": "assets/x-game/",
+  "strip_x_prefix": true,
+  "py_to_game_root": true,
+  "serve_port": 8765,
+  "expected_script_version": "(8, 5, 2)",
+  "expected_bytecode": "x-bytecode-312.rpyb"
+}
