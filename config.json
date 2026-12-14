@@ -6,7 +6,7 @@
   "web_zip": "tools/renpy-8.5.2-web.zip",
   "sdk_dir": "tools/renpy-8.5.2-sdk",
   "project_dir": "work/project",
-  "dist_dir": "work/dist",
+  "dist_dir": "work/dist2",
   "game_root_in_apk": "assets/x-game/",
   "strip_x_prefix": true,
   "py_to_game_root": true,

@@ -1,0 +1,53 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Reassemble game.zip from parts
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          d = Path("work/dist2")
+          parts = sorted(d.glob("game.zip.part*"))
+          assert parts, "no game.zip parts found"
+          with open(d / "game.zip", "wb") as out:
+              for p in parts:
+                  out.write(p.read_bytes())
+          print(f"reassembled {len(parts)} parts -> game.zip ({(d/'game.zip').stat().st_size/1048576:.1f} MB)")
+          # remove parts so the published site stays under the 1 GB limit
+          for p in parts:
+              p.unlink()
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload dist artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: work/dist2
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

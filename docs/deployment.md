@@ -2,7 +2,7 @@
 
 ## 产物
 
-`work/dist/` 是完整可部署目录，`work/dist.zip`（构建时生成）是打包版。
+`work/dist2/` 是完整可部署目录（即 GitHub Pages 发布内容）。
 关键文件：
 
 ```

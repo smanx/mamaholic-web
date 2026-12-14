@@ -2,8 +2,15 @@
 tools/*.zip
 tools/renpy-8.5.2-sdk/
 
-# Generated build output (reproducible via build.py rebuild/optimize/web)
-work/
+# Intermediate game project (reproducible via build.py rebuild/optimize)
+work/project/
+
+# Old build dir (superseded by dist2; remove once file lock releases)
+work/dist/
+
+# The built site (work/dist2) IS tracked so GitHub Pages can deploy it directly.
+# The auto-generated zips are NOT needed by Pages and exceed git's 100 MiB limit.
+work/*.zip
 
 # Logs & local temp
 *.log

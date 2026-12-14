@@ -5,11 +5,11 @@ Mama×Holic Web migration - reproducible build driver.
 Stages:
     setup     download & verify Ren'Py SDK + Renpyweb component
     rebuild   unpack APK -> reconstruct Ren'Py game/ project
-    optimize  PNG -> WebP + JSON path rewrite (P3, high savings)
+    optimize  PNG -> WebP + OGG -> Opus + JSON path rewrite (P3)
     web       run Ren'Py launcher web_build -> dist/
     serve     local HTTP server for dist/
-    all       setup -> rebuild -> web        (unoptimized baseline)
-    release   rebuild -> optimize -> web     (optimized deliverable)
+    all       setup -> rebuild -> web              (unoptimized baseline)
+    release   rebuild -> optimize(+audio) -> web   (optimized deliverable, Pages-ready)
 
 Usage:
     python build.py all
@@ -195,13 +195,13 @@ def stage_rebuild():
 
 
 def stage_optimize():
-    log("=== stage: optimize (PNG->WebP) ===")
-    script = os.path.join(ROOT, "tools", "optimize_assets.py")
+    log("=== stage: optimize (PNG->WebP, OGG->Opus) ===")
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
-    rc = subprocess.run([sys.executable, script], env=env).returncode
-    if rc != 0:
-        fail("asset optimization failed")
+    for script in ("optimize_assets.py", "optimize_audio.py"):
+        rc = subprocess.run([sys.executable, os.path.join(ROOT, "tools", script)], env=env).returncode
+        if rc != 0:
+            fail(f"{script} failed")
     log("optimize OK")
 
 
